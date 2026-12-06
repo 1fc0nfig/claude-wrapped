@@ -6,15 +6,25 @@ Your year with Claude Code and Codex as a story of animated slides, built from t
 
 **[Open the live demo](https://1fc0nfig.github.io/claude-wrapped/)** (sample data)
 
-## Run it
+## Paste this to your agent
+
+Give this to Claude Code, Codex or any coding agent:
+
+```text
+Clone https://github.com/1fc0nfig/claude-wrapped and follow its AGENTS.md: collect my Claude Code and Codex logs from this machine and every other machine I code on, build my Claude Wrapped and open it in my browser.
+```
+
+The agent asks you one question: which other machines you use. Then it collects them over SSH and opens your Wrapped.
+
+## Run it yourself
 
 ```sh
 git clone https://github.com/1fc0nfig/claude-wrapped
 cd claude-wrapped
-python3 wrapped.py
+python3 wrapped.py --open
 ```
 
-Then open `out/wrapped.html` in your browser. You need Python 3.9 or later. There is nothing to install.
+`--open` shows your Wrapped in the browser. You need Python 3.9 or later. There is nothing to install.
 
 You get two pages:
 
@@ -50,7 +60,7 @@ Run the collector on each machine and put its file in `raw/`. Over SSH:
 
 ```sh
 ssh devbox python3 -I - devbox - < collect.py > raw/devbox.json
-python3 wrapped.py
+python3 wrapped.py --open
 ```
 
 `wrapped.py` collects this machine again and merges every file in `raw/`. Prompts that appear on two machines count once.
