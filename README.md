@@ -2,10 +2,6 @@
 
 Your year with Claude Code and Codex as a story of animated slides, built from the logs already on your machine.
 
-![Six slides from the demo](docs/preview.png)
-
-**[Open the live demo](https://1fc0nfig.github.io/claude-wrapped/)** (sample data)
-
 ## Paste this to your agent
 
 Give this to Claude Code, Codex or any coding agent:
@@ -15,6 +11,10 @@ Clone https://github.com/1fc0nfig/claude-wrapped and follow its AGENTS.md: colle
 ```
 
 The agent asks you one question: which other machines you use. Then it collects them over SSH and opens your Wrapped.
+
+![Six slides from the demo](docs/preview.png)
+
+**[Open the live demo](https://1fc0nfig.github.io/claude-wrapped/)** (sample data)
 
 ## Run it yourself
 
