@@ -14,28 +14,27 @@ You are a coding agent. The user wants their Claude Wrapped, built from all thei
 1. **Get the code.** If you are not already in this repo, clone it and go into it:
 
    ```sh
-   git clone https://github.com/1fc0nfig/claude-wrapped ~/claude-wrapped && cd ~/claude-wrapped
+   git clone https://github.com/1fc0nfig/claude-wrapped ~/claude-wrapped || git -C ~/claude-wrapped pull
+   cd ~/claude-wrapped
    ```
 
-2. **Find the user's other machines.** List the `Host` names in `~/.ssh/config`, without wildcards. Then ask the user one question: "Which of these do you also code on with Claude Code or Codex?", and show the list. If the list is empty, ask for SSH hosts. If the user says none, skip step 3.
-
-3. **Collect each other machine.** For each host the user picked, run:
+2. **Find the user's other machines.** Run:
 
    ```sh
-   ssh -o ConnectTimeout=10 HOST python3 -I - HOST - < collect.py > raw/HOST.json
+   python3 wrapped.py --hosts
    ```
 
-   The collector runs from stdin, so nothing is installed on the host. If a host fails (no SSH, no python3), delete its empty `raw/HOST.json`, note the host and continue.
+   It prints one line per machine from `~/.ssh/config`. Ask the user one question, with that list: "Which of these do you also use Claude Code or Codex on?" If the list is empty, ask for SSH hosts instead. "None" is a fine answer.
 
-4. **Build and open.** Run:
+3. **Build and open.** Pass the hosts the user picked, separated by commas, or leave out `--remote`:
 
    ```sh
-   python3 wrapped.py --open
+   python3 wrapped.py --remote=HOST1,HOST2 --open
    ```
 
-   This collects this machine, merges every file in `raw/` and opens `out/wrapped.html` in the browser. If the browser does not open (for example on a remote shell), give the user the full path.
+   This collects this machine, then each host over SSH. The collector runs from stdin, so nothing is installed on the hosts. A host that fails is skipped and listed at the end. Then it merges everything and opens `out/wrapped.html` in the browser. If no browser can open (for example on a remote shell), give the user the path.
 
-5. **Report in three lines:**
+4. **Report in three lines,** from what the script prints:
    - the path of `out/wrapped.html` (the full story, for the user only)
    - the path of `out/wrapped-share.html` (no project names, safe to share)
    - each machine that was collected, and each that failed, with the reason

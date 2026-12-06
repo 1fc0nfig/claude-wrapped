@@ -56,14 +56,14 @@ You get two pages:
 
 ## More than one machine
 
-Run the collector on each machine and put its file in `raw/`. Over SSH:
+Add the machines you reach over SSH. Each one needs `python3`, and nothing is installed there:
 
 ```sh
-ssh devbox python3 -I - devbox - < collect.py > raw/devbox.json
-python3 wrapped.py --open
+python3 wrapped.py --hosts                        # lists the machines in ~/.ssh/config
+python3 wrapped.py --remote=devbox,laptop2 --open
 ```
 
-`wrapped.py` collects this machine again and merges every file in `raw/`. Prompts that appear on two machines count once.
+Prompts that appear on two machines count once.
 
 ## What it reads
 
