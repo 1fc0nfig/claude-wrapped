@@ -1,0 +1,6 @@
+raw/
+stats.json
+out/
+__pycache__/
+.DS_Store
+.claude/
