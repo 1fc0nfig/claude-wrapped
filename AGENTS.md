@@ -14,7 +14,7 @@ You are a coding agent. The user wants their Claude Wrapped, built from all thei
 1. **Get the code.** If you are not already in this repo, clone it and go into it:
 
    ```sh
-   git clone https://github.com/1fc0nfig/claude-wrapped ~/claude-wrapped || git -C ~/claude-wrapped pull
+   git clone https://github.com/1fc0nfig/claude-wrapped ~/claude-wrapped
    cd ~/claude-wrapped
    ```
 
@@ -24,7 +24,7 @@ You are a coding agent. The user wants their Claude Wrapped, built from all thei
    python3 wrapped.py --hosts
    ```
 
-   It prints one line per machine from `~/.ssh/config`. Ask the user one question, with that list: "Which of these do you also use Claude Code or Codex on?" If the list is empty, ask for SSH hosts instead. "None" is a fine answer.
+   It prints one line per machine from `~/.ssh/config`. Ask the user one question, with that list: "Which of these do you also use Claude Code or Codex on?" If the list is empty, ask for SSH hosts instead. "None" is a fine answer. Two names for one machine (for example `box` and `box-lan`) need only one of them.
 
 3. **Build and open.** Pass the hosts the user picked, separated by commas, or leave out `--remote`:
 
@@ -33,6 +33,8 @@ You are a coding agent. The user wants their Claude Wrapped, built from all thei
    ```
 
    This collects this machine, then each host over SSH. The collector runs from stdin, so nothing is installed on the hosts. A host that fails is skipped and listed at the end. Then it merges everything and opens `out/wrapped.html` in the browser. If no browser can open (for example on a remote shell), give the user the path.
+
+   It takes one to three minutes, plus up to a minute per host. Give the command a timeout of at least 10 minutes.
 
 4. **Report in three lines,** from what the script prints:
    - the path of `out/wrapped.html` (the full story, for the user only)
